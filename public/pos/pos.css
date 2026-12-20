@@ -1,0 +1,142 @@
+/* =============================================================
+   Sistem POS / Kasir Maxi Laundry
+   Melengkapi assets/css/style.css (tema kuning yang sama).
+   ============================================================= */
+
+body.pos { background: #eef2f7; }
+
+/* ---------------- Navigasi atas ---------------- */
+.pos-navbar {
+  background: linear-gradient(135deg, var(--ml-dark), #0d3a63);
+  box-shadow: 0 2px 10px rgba(10, 37, 64, .18);
+}
+.pos-navbar .navbar-brand { color: #fff; }
+.pos-navbar .brand-sub { font-size: .66rem; font-weight: 400; opacity: .7; letter-spacing: .5px; }
+.pos-navbar .nav-link {
+  color: rgba(255, 255, 255, .78); font-size: .92rem; font-weight: 500;
+  border-radius: 9px; padding: .45rem .85rem !important;
+}
+.pos-navbar .nav-link:hover { color: #fff; background: rgba(255, 255, 255, .1); }
+.pos-navbar .nav-link.active {
+  background: linear-gradient(135deg, var(--ml-primary), var(--ml-accent));
+  color: #fff; font-weight: 600;
+}
+.pos-navbar .btn-outline-light { --bs-btn-border-color: rgba(255,255,255,.35); }
+
+.pos-main { min-height: calc(100vh - 132px); }
+.pos-footer { color: #7b8b9b; }
+
+/* ---------------- Panel / kartu ---------------- */
+.pos-panel {
+  background: #fff; border: 1px solid #e2e8f0;
+  border-radius: var(--ml-radius); box-shadow: var(--ml-shadow);
+}
+.pos-panel-head {
+  padding: .85rem 1.1rem; border-bottom: 1px solid #eef3f8;
+  display: flex; align-items: center; gap: .5rem; font-weight: 600;
+}
+
+/* ---------------- Katalog layanan ---------------- */
+.pos-cari { position: relative; }
+.pos-cari i {
+  position: absolute; left: .75rem; top: 50%; transform: translateY(-50%); color: #94a3b8;
+}
+.pos-cari input { padding-left: 2.1rem; }
+
+.kategori-pill {
+  border: 1px solid #dbe4ee; background: #fff; color: #475569;
+  border-radius: 999px; padding: .3rem .8rem; font-size: .8rem; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+}
+.kategori-pill:hover { border-color: var(--ml-accent); color: var(--ml-accent); }
+.kategori-pill.active { background: var(--ml-accent); border-color: var(--ml-accent); color: #fff; }
+
+.svc-grid {
+  display: grid; gap: .6rem;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+.svc-item {
+  text-align: left; border: 1px solid #e2e8f0; background: #fff;
+  border-radius: 12px; padding: .7rem .8rem; cursor: pointer;
+  transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.svc-item:hover { border-color: var(--ml-primary); box-shadow: 0 6px 16px rgba(10,37,64,.08); transform: translateY(-2px); }
+.svc-item .svc-nama { font-weight: 600; font-size: .9rem; color: #1e293b; line-height: 1.25; }
+.svc-item .svc-harga { color: var(--ml-accent); font-weight: 700; margin-top: .25rem; }
+.svc-item .svc-harga small { color: #94a3b8; font-weight: 500; }
+.svc-item .svc-kode { font-size: .68rem; color: #94a3b8; letter-spacing: .4px; }
+
+/* ---------------- Keranjang ---------------- */
+.keranjang-wrap { position: sticky; top: 78px; }
+.cart-table { font-size: .86rem; margin: 0; }
+.cart-table td { vertical-align: middle; }
+.cart-qty { width: 74px; }
+.cart-empty { color: #94a3b8; text-align: center; padding: 1.4rem .5rem; }
+
+.total-row { display: flex; justify-content: space-between; align-items: center; padding: .3rem 0; font-size: .9rem; }
+.total-row.grand { font-size: 1.15rem; font-weight: 700; color: var(--ml-dark); border-top: 1px dashed #cbd5e1; margin-top: .3rem; padding-top: .6rem; }
+.total-row .kembalian { color: #16a34a; font-weight: 700; }
+
+.bayar-cepat .btn { font-size: .78rem; padding: .2rem .55rem; }
+
+/* ---------------- Panel metode bayar ---------------- */
+.metode-panel {
+  border: 1px dashed #cbd5e1; border-radius: 8px;
+  padding: .65rem; background: #f8fafc;
+}
+.qris-img { width: 220px; max-width: 100%; }
+.rekening-bar { flex-wrap: wrap; }
+.rekening-nomor { font-family: 'Courier New', monospace; letter-spacing: .5px; color: var(--ml-dark); }
+
+/* ---------------- Struk ---------------- */
+.struk {
+  width: 80mm; max-width: 100%; margin: 0 auto; background: #fff;
+  padding: 10px 14px; border-radius: 8px;
+  font-family: 'Courier New', monospace; font-size: 12px; color: #111;
+  box-shadow: var(--ml-shadow);
+}
+.struk h1 { font-size: 15px; text-align: center; margin: 0 0 2px; letter-spacing: .5px; }
+.struk .sub { text-align: center; font-size: 11px; color: #444; }
+.struk hr { border: none; border-top: 1px dashed #999; margin: 8px 0; }
+.struk table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.struk table td { padding: 1px 0; vertical-align: top; }
+.struk .r { text-align: right; }
+.struk .b { font-weight: bold; }
+.struk .grand { font-size: 14px; font-weight: bold; border-top: 1px dashed #999; margin-top: 6px; padding-top: 6px; }
+.struk .foot { text-align: center; font-size: 11px; margin-top: 8px; color: #333; }
+.struk-area { padding: 1.2rem; }
+
+/* ---------------- Laporan ---------------- */
+.laporan-kartu .nilai { font-size: 1.4rem; font-weight: 700; }
+.laporan-kartu .label { font-size: .78rem; color: #7b8b9b; }
+
+/* ---------------- Analitik ---------------- */
+.analitik-kartu .nilai { font-size: 1.15rem; }
+.analitik-kartu .label { min-height: 2.1em; }
+.insight-item {
+  display: flex; align-items: flex-start; gap: .65rem;
+  padding: .6rem 0; border-bottom: 1px dashed #e2e8f0;
+}
+.insight-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.insight-icon {
+  width: 32px; height: 32px; flex: 0 0 32px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: #eff6ff; color: #2563eb; font-size: .9rem;
+}
+
+/* ---------------- Cetak ---------------- */
+@media print {
+  body.pos { background: #fff; }
+  .sidebar, .adm-topbar, .pos-navbar, .pos-footer, .no-print { display: none !important; }
+  .adm-body { margin-left: 0 !important; min-height: auto !important; }
+  .adm-content { padding: 0 !important; }
+  .pos-main { min-height: auto; }
+  .struk { box-shadow: none; width: 80mm; margin: 0; padding: 0; border-radius: 0; }
+  .struk-area { padding: 0; }
+  .laporan-print { display: block !important; }
+  .no-print-screen { display: none !important; }
+}
+
+@media (max-width: 991.98px) {
+  .keranjang-wrap { position: static; }
+}

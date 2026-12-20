@@ -1,0 +1,304 @@
+{
+  "summary": {
+    "total": 25,
+    "lulus": 24,
+    "tidak_lulus": 1,
+    "tanggal_uji": "2026-12-18",
+    "waktu": "2026-12-18 02:54 WIB",
+    "timing": {
+      "post_transaksi_ms": 234,
+      "ui_save_ms": 1100,
+      "api_avg_ms": 100,
+      "api_max_ms": 214
+    },
+    "scope": {
+      "keterangan": "Ringkasan untuk results yang berada di dalam scope POS (kasir + laporan). Ringkasan utama di atas tetap mencerminkan seluruh hasil pengujian yang dijalankan.",
+      "total": 21,
+      "lulus": 20,
+      "tidak_lulus": 1,
+      "di_luar_scope": 4
+    }
+  },
+  "results": [
+    {
+      "id": "TC-01",
+      "kf": "KF-11",
+      "nama": "Login owner pada panel admin",
+      "jenis": "Fungsional",
+      "langkah": "POST /api/auth/login {owner, admin123, area=admin}",
+      "harapan": "200 dan redirect /admin",
+      "hasil": "Lulus",
+      "bukti": "HTTP 200 {\"ok\":true,\"redirect\":\"/admin\"}",
+      "waktu_ms": null,
+      "scope": "di luar scope POS (panel admin)"
+    },
+    {
+      "id": "TC-02",
+      "kf": "KF-11",
+      "nama": "Login dengan password salah ditolak",
+      "jenis": "Fungsional",
+      "langkah": "POST /api/auth/login password salah",
+      "harapan": "401 dan pesan kesalahan",
+      "hasil": "Lulus",
+      "bukti": "HTTP 401 {\"ok\":false,\"pesan\":\"Username atau password salah.\"}",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-03",
+      "kf": "KF-11",
+      "nama": "Akun kasir ditolak di panel admin",
+      "jenis": "Fungsional",
+      "langkah": "POST /api/auth/login {kasir, area=admin}",
+      "harapan": "403 akun kasir hanya untuk POS",
+      "hasil": "Lulus",
+      "bukti": "HTTP 403 {\"ok\":false,\"pesan\":\"Akun kasir hanya bisa membuka panel POS.\"}",
+      "waktu_ms": null,
+      "scope": "di luar scope POS (panel admin)"
+    },
+    {
+      "id": "TC-04",
+      "kf": "KF-11",
+      "nama": "Akun editor ditolak di panel POS",
+      "jenis": "Fungsional",
+      "langkah": "POST /api/auth/login {editor, area=pos}",
+      "harapan": "403 editor tidak bisa membuka kasir",
+      "hasil": "Lulus",
+      "bukti": "HTTP 403 {\"ok\":false,\"pesan\":\"Akun editor tidak bisa membuka kasir.\"}",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-05",
+      "kf": "KF-11",
+      "nama": "API transaksi menolak permintaan tanpa sesi",
+      "jenis": "Fungsional",
+      "langkah": "GET /api/pos/transactions tanpa cookie",
+      "harapan": "401",
+      "hasil": "Lulus",
+      "bukti": "HTTP 401 {\"ok\":false,\"pesan\":\"Silakan login terlebih dahulu.\"}",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-06",
+      "kf": "KF-11",
+      "nama": "API transaksi menolak peran editor",
+      "jenis": "Fungsional",
+      "langkah": "GET /api/pos/transactions dengan sesi editor",
+      "harapan": "403",
+      "hasil": "Lulus",
+      "bukti": "HTTP 403 {\"ok\":false,\"pesan\":\"Akses ditolak.\"}",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-07",
+      "kf": "KF-11",
+      "nama": "Pemisahan panel admin/POS dan pengalihan halaman",
+      "jenis": "Fungsional",
+      "langkah": "kasir GET API admin; anonim GET /admin dan /pos",
+      "harapan": "403; redirect ke halaman login",
+      "hasil": "Lulus",
+      "bukti": "api admin=403; /admin=307->/admin/login; /pos=307->/pos/login",
+      "waktu_ms": null,
+      "scope": "di luar scope POS (panel admin)"
+    },
+    {
+      "id": "TC-08",
+      "kf": "KF-01,KF-02,KF-07,KF-09",
+      "nama": "Simpan transaksi tunai dan hitung total otomatis",
+      "jenis": "Fungsional",
+      "langkah": "POST transaksi 2,5 kg layanan 1 + 1 Sepatu Sneaker, diskon 1.000, ongkir 5.000, bayar 100.000",
+      "harapan": "Subtotal 47.500; total 51.500; kembalian 48.500; status lunas; nomor TRX",
+      "hasil": "Lulus",
+      "bukti": "HTTP 200 id=15 TRX261218-0007 subtotal=47500.00 total=51500.00 kembalian=48500.00 status=lunas",
+      "waktu_ms": 234
+    },
+    {
+      "id": "TC-09",
+      "kf": "KF-07",
+      "nama": "Harga dan total tidak dapat dimanipulasi dari klien",
+      "jenis": "Fungsional",
+      "langkah": "POST transaksi dengan field harga/subtotal/total palsu (1) untuk 2 kg layanan Rp7.000",
+      "harapan": "Server tetap menghitung 2 x Rp7.000 = Rp14.000",
+      "hasil": "Lulus",
+      "bukti": "HTTP 200 subtotal=14000.00 total=14000.00",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-10",
+      "kf": "KF-01",
+      "nama": "Validasi input transaksi tidak lengkap",
+      "jenis": "Fungsional",
+      "langkah": "POST nama kosong; cart kosong; layanan tidak ada",
+      "harapan": "422 dengan pesan kesalahan",
+      "hasil": "Lulus",
+      "bukti": "nama=422; cart=422; layanan=422",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-11",
+      "kf": "KF-01,KF-02",
+      "nama": "Pembayaran kurang dari total disimpan sebagai belum bayar",
+      "jenis": "Fungsional",
+      "langkah": "POST transaksi total Rp7.000 dengan status lunas tetapi bayar Rp1.000",
+      "harapan": "Status belum_bayar; jumlah bayar 0",
+      "hasil": "Lulus",
+      "bukti": "HTTP 200 status=belum_bayar bayar=0.00",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-12",
+      "kf": "KF-02",
+      "nama": "Pelunasan transaksi belum bayar",
+      "jenis": "Fungsional",
+      "langkah": "PATCH /api/pos/transactions/{id} status lunas bayar Rp7.000",
+      "harapan": "200; status lunas; kembalian 0",
+      "hasil": "Lulus",
+      "bukti": "HTTP 200 {\"ok\": true, \"status_bayar\": \"lunas\", \"metode_bayar\": \"tunai\", \"jumlah_bayar\": 7000, \"kembalian\": 0}",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-13",
+      "kf": "KF-13",
+      "nama": "Hapus transaksi hanya boleh oleh owner",
+      "jenis": "Fungsional",
+      "langkah": "DELETE transaksi oleh kasir lalu owner",
+      "harapan": "Kasir 403; owner 200; data hilang (404)",
+      "hasil": "Lulus",
+      "bukti": "kasir=403; owner=200; get=404",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-14",
+      "kf": "KF-08",
+      "nama": "Tambah, ubah, dan hapus layanan serta tarif",
+      "jenis": "Fungsional",
+      "langkah": "Editor menambah layanan uji, mengubah harga menjadi 15.000, owner menghapus",
+      "harapan": "Data tersimpan, harga berubah, data terhapus",
+      "hasil": "Lulus",
+      "bukti": "post=200 put=200 harga=15000.00 delete=200",
+      "waktu_ms": null,
+      "scope": "di luar scope POS (panel admin)"
+    },
+    {
+      "id": "TC-15",
+      "kf": "KF-03,KF-04,KF-05,KF-12",
+      "nama": "Rekap harian/bulanan, total per metode, dan layanan terlaris",
+      "jenis": "Fungsional",
+      "langkah": "GET API transaksi per hari + filter status/metode; buka halaman laporan bulan ini",
+      "harapan": "Ringkasan dan daftar sesuai filter; halaman laporan menampilkan total dan statistik",
+      "hasil": "Lulus",
+      "bukti": "hari ini jml=8 lunas=330000; filter belum=1; qris=1; total bulan=395700 tampil=True; grafik=True",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-16",
+      "kf": "KF-10,KF-13",
+      "nama": "Pencarian kode transaksi dan filter tanggal riwayat",
+      "jenis": "Fungsional",
+      "langkah": "GET transaksi cari=kode; rentang kosong 2027; halaman riwayat hari ini",
+      "harapan": "Hasil tepat satu; rentang kosong 0; riwayat memuat kode",
+      "hasil": "Lulus",
+      "bukti": "cari jml=1 kode=TRX261218-0007; kosong jml=0; halaman=True",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-17",
+      "kf": "Tambahan",
+      "nama": "Pesanan daring masuk, dikonfirmasi, dan diproses kasir",
+      "jenis": "Fungsional",
+      "langkah": "POST /api/orders; konfirmasi admin; cek pending-orders; buat transaksi berorder_id; ulangi",
+      "harapan": "Pesanan muncul di POS; transaksi tersimpan; pesanan selesai; transaksi ganda ditolak",
+      "hasil": "Lulus",
+      "bukti": "order=ML261218-0003 id=7 pending=True trx=18 status=selesai ulang=422",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-18",
+      "kf": "KF-13",
+      "nama": "Hapus transaksi mengembalikan status pesanan terkait",
+      "jenis": "Fungsional",
+      "langkah": "DELETE transaksi berorder_id lalu cek status pesanan",
+      "harapan": "Transaksi terhapus; pesanan kembali dikonfirmasi",
+      "hasil": "Lulus",
+      "bukti": "delete trx=200 status pesanan=dikonfirmasi",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-19",
+      "kf": "KF-09",
+      "nama": "Struk transaksi menampilkan data lengkap",
+      "jenis": "Fungsional",
+      "langkah": "GET /pos/struk/{id} transaksi TC-08",
+      "harapan": "Memuat identitas toko, kode, total, status, ucapan terima kasih",
+      "hasil": "Lulus",
+      "bukti": "kode=TRX261218-0007 total=True status=True",
+      "waktu_ms": null
+    },
+    {
+      "id": "TC-20",
+      "kf": "KF-06",
+      "nama": "Ketersediaan cetak/ekspor rekap penjualan",
+      "jenis": "Fungsional",
+      "langkah": "Periksa tombol ekspor/cetak rekap pada halaman laporan",
+      "harapan": "Tersedia tombol ekspor/cetak rekap",
+      "hasil": "Tidak Lulus",
+      "bukti": "tombol ekspor/cetak rekap ditemukan=False (cetak via browser belum dihitung)",
+      "waktu_ms": null
+    },
+    {
+      "id": "KNF-01",
+      "kf": "KNF-01",
+      "nama": "Transaksi selesai dalam maksimal lima langkah",
+      "jenis": "Non-fungsional",
+      "langkah": "Uji UI: pilih layanan, isi nama, isi bayar, simpan (4 interaksi)",
+      "harapan": "Transaksi tersimpan dan struk tampil",
+      "hasil": "Lulus",
+      "bukti": "langkah=4; kode=TRX261218-0009; simpan->struk=1100 ms",
+      "waktu_ms": 1100
+    },
+    {
+      "id": "KNF-03",
+      "kf": "KNF-03",
+      "nama": "Tampilan tanpa geser horizontal pada layar 360 px",
+      "jenis": "Non-fungsional",
+      "langkah": "Ukur scrollWidth - innerWidth di beranda, layanan, kontak, admin, POS (360x800)",
+      "harapan": "Selisih <= 1 px pada semua halaman",
+      "hasil": "Lulus",
+      "bukti": "selisih px: {\"/\": 0, \"/layanan\": 0, \"/kontak\": 0, \"/admin\": 0, \"/pos\": 0}",
+      "waktu_ms": null
+    },
+    {
+      "id": "KNF-02",
+      "kf": "KNF-02",
+      "nama": "Waktu respons API transaksi di bawah 2 detik",
+      "jenis": "Non-fungsional",
+      "langkah": "5 kali POST transaksi + 5 kali GET daftar transaksi (setelah pemanasan)",
+      "harapan": "Rata-rata < 2.000 ms",
+      "hasil": "Lulus",
+      "bukti": "rata-rata=100 ms; maksimum=214 ms; n=10",
+      "waktu_ms": 100
+    },
+    {
+      "id": "KNF-04",
+      "kf": "KNF-04",
+      "nama": "Integritas perhitungan harga di sisi server",
+      "jenis": "Non-fungsional",
+      "langkah": "Rujuk TC-09 (field harga/subtotal/total dari klien diabaikan)",
+      "harapan": "Total sesuai tarif basis data",
+      "hasil": "Lulus",
+      "bukti": "Terbukti pada TC-09: total tetap Rp14.000",
+      "waktu_ms": null
+    },
+    {
+      "id": "KNF-05",
+      "kf": "KNF-05",
+      "nama": "Kontrol akses berbasis peran pada API dan halaman",
+      "jenis": "Non-fungsional",
+      "langkah": "Rujuk TC-02 s.d. TC-07",
+      "harapan": "Permintaan tanpa sesi 401; peran salah 403; halaman dialihkan",
+      "hasil": "Lulus",
+      "bukti": "Seluruh pengujian akses pada TC-02..TC-07 lulus",
+      "waktu_ms": null
+    }
+  ],
+  "catatan_scope": "TC-01, TC-03, TC-07, dan TC-14 menguji panel admin (/admin, area=admin) yang dinyatakan di luar scope pada Section 5.3 laporan. TC-17 tetap dihitung karena merupakan turunan KF-01/M-01 (antrean pesanan dikonfirmasi diambil kasir); tahap konfirmasinya dilakukan di luar POS. TC-20 masih Tidak Lulus pada tanggal uji 18 Desember 2026 dan tidak dinyatakan selesai tanpa uji ulang."
+}

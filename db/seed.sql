@@ -1,0 +1,83 @@
+INSERT INTO users (username, password_hash, nama, role) VALUES
+('owner', '$2y$10$pC.nh5IVNnfoUpQYNyYx4O4HkZqA.raoTruhek/sxQ77wU98gKIwS', 'Daley (Owner)', 'owner'),
+('editor','$2y$10$pC.nh5IVNnfoUpQYNyYx4O4HkZqA.raoTruhek/sxQ77wU98gKIwS', 'Admin Laundry',      'editor'),
+('kasir', '$2y$10$pC.nh5IVNnfoUpQYNyYx4O4HkZqA.raoTruhek/sxQ77wU98gKIwS', 'Lilis (Kasir)',         'kasir');
+
+INSERT INTO settings (setting_key, setting_value, label, input_type, urutan) VALUES
+ ('nama_toko',        'Maxi Laundry',                                  'Nama usaha',           'text',       1),
+ ('tagline',          'Laundry kiloan Express & Reguler - Plaju, Palembang', 'Tagline',       'text',       2),
+ ('alamat',           'Sebelah Komp. Le Patra, Jl. Tegal Binangun, Plaju Darat, Kec. Plaju, Kota Palembang, Sumatera Selatan 30267', 'Alamat', 'textarea',   3),
+ ('no_whatsapp',      '6281248735753',                                 'Nomor WhatsApp (format 62)', 'text', 4),
+ ('email',            'maxilaundry.plaju@gmail.com',                   'Email',                'text',       5),
+ ('jam_buka',         'Senin - Sabtu: 08.00 - 20.00 WIB|Minggu: 09.00 - 18.00 WIB', 'Jam buka', 'textarea', 6),
+ ('area_layanan',     'Plaju, Plaju Darat, Kalidoni, Seberang Ulu, Banyu Urip, Ilir Barat II', 'Area layanan', 'text', 7),
+ ('ongkir_minimal',   '3000',                                           'Ongkir minimal (Rp)',  'number',     8),
+ ('gratis_ongkir_kg', '5',                                              'Gratis ongkir mulai (kg)', 'number',  9),
+ ('maps_embed',       'https://www.google.com/maps?q=-3.027614,104.802214&output=embed', 'Tautan peta', 'text', 10),
+ ('rating_google',    '4.8',                                            'Rating Google Maps',    'text',      11),
+ ('jumlah_ulasan',    '6',                                              'Jumlah ulasan',        'text',      12),
+ ('instagram',        'https://instagram.com/',                         'Tautan Instagram',     'text',      13),
+ ('facebook',         'https://facebook.com/',                          'Tautan Facebook',      'text',      14),
+ ('footer_note',      'Maxi Laundry,|Plaju, Palembang. Semua hak dilindungi.', 'Catatan footer', 'text',  15),
+ ('struk_footer',     'Terima kasih telah menggunakan layanan kami. Barang yang sudah diambil tidak dapat ditukar.', 'Catatan kaki struk', 'text', 16),
+ ('nama_bank',        '',                                               'Nama Bank untuk transfer', 'text', 17),
+ ('no_rekening',      '',                                               'Nomor Rekening untuk transfer', 'text', 18),
+ ('nama_rekening',    '',                                               'Nama Pemilik Rekening', 'text', 19);
+
+-- Harga sesuai pricelist resmi Maxi Laundry (foto pricelist di outlet)
+INSERT INTO services (kode, nama, kategori, harga, satuan, durasi, deskripsi, benefit, icon, urutan, unggulan) VALUES
+('KR2-CS', 'Cuci Setrika - Reguler 2 Hari', 'Kiloan Reguler', 7000.00, 'kg', '2 hari', 'Pakaian dicuci dan disetrika, selesai dalam 2 hari.', NULL, 'bi-clock', 1, true),
+('KR2-CL', 'Cuci Lipat - Reguler 2 Hari', 'Kiloan Reguler', 5000.00, 'kg', '2 hari', 'Pakaian dicuci dan dilipat tanpa disetrika, selesai dalam 2 hari.', NULL, 'bi-clock', 2, false),
+('KR2-ST', 'Setrika - Reguler 2 Hari', 'Kiloan Reguler', 5000.00, 'kg', '2 hari', 'Setrika saja untuk pakaian bersih, selesai dalam 2 hari.', NULL, 'bi-clock', 3, false),
+('KR1-CS', 'Cuci Setrika - Reguler 1 Hari', 'Kiloan Reguler', 10000.00, 'kg', '1 hari', 'Pakaian dicuci dan disetrika, selesai dalam 1 hari.', NULL, 'bi-clock-history', 4, true),
+('KR1-CL', 'Cuci Lipat - Reguler 1 Hari', 'Kiloan Reguler', 7000.00, 'kg', '1 hari', 'Pakaian dicuci dan dilipat tanpa disetrika, selesai dalam 1 hari.', NULL, 'bi-clock-history', 5, false),
+('KR1-ST', 'Setrika - Reguler 1 Hari', 'Kiloan Reguler', 7000.00, 'kg', '1 hari', 'Setrika saja untuk pakaian bersih, selesai dalam 1 hari.', NULL, 'bi-clock-history', 6, false),
+('KE-CS', 'Cuci Setrika - Ekspres', 'Kiloan Ekspres', 14000.00, 'kg', '6 - 8 jam', 'Pakaian dicuci dan disetrika, selesai dalam 6 sampai 8 jam.', NULL, 'bi-lightning-charge', 7, true),
+('KE-CL', 'Cuci Lipat - Ekspres', 'Kiloan Ekspres', 10000.00, 'kg', '6 - 8 jam', 'Pakaian dicuci dan dilipat tanpa disetrika, selesai dalam 6 sampai 8 jam.', NULL, 'bi-lightning-charge', 8, false),
+('KE-ST', 'Setrika - Ekspres', 'Kiloan Ekspres', 10000.00, 'kg', '6 - 8 jam', 'Setrika saja untuk pakaian bersih, selesai dalam 6 sampai 8 jam.', NULL, 'bi-lightning-charge', 9, false),
+('SP-ANAK', 'Sepatu Anak', 'Cuci Sepatu', 20000.00, 'pasang', NULL, NULL, NULL, 'bi-stars', 10, false),
+('SP-SNKR', 'Sepatu Sneaker', 'Cuci Sepatu', 30000.00, 'pasang', NULL, NULL, NULL, 'bi-stars', 11, true),
+('SP-SUED', 'Sepatu Suede', 'Cuci Sepatu', 35000.00, 'pasang', NULL, NULL, NULL, 'bi-stars', 12, false),
+('SP-CNVS', 'Sepatu Canvas', 'Cuci Sepatu', 35000.00, 'pasang', NULL, NULL, NULL, 'bi-stars', 13, false),
+('SP-BTPD', 'Sepatu Boot Pendek', 'Cuci Sepatu', 40000.00, 'pasang', NULL, NULL, NULL, 'bi-stars', 14, false),
+('SP-BTTG', 'Sepatu Boot Tinggi', 'Cuci Sepatu', 45000.00, 'pasang', NULL, NULL, NULL, 'bi-stars', 15, false),
+('SP-WNTA', 'Sepatu Wanita', 'Cuci Sepatu', 30000.00, 'pasang', NULL, NULL, NULL, 'bi-stars', 16, false),
+('SP-KLIT', 'Sepatu Kulit', 'Cuci Sepatu', 45000.00, 'pasang', NULL, NULL, NULL, 'bi-stars', 17, false),
+('TS-SKLH', 'Tas Sekolah', 'Cuci Tas', 15000.00, 'pcs', NULL, NULL, NULL, 'bi-handbag', 18, false),
+('TS-WNTA', 'Tas Wanita', 'Cuci Tas', 40000.00, 'pcs', NULL, NULL, NULL, 'bi-handbag', 19, false),
+('TS-KRPR', 'Tas Kerja Pria', 'Cuci Tas', 40000.00, 'pcs', NULL, NULL, NULL, 'bi-handbag', 20, false),
+('TS-SMPG', 'Tas Samping', 'Cuci Tas', 15000.00, 'pcs', NULL, NULL, NULL, 'bi-handbag', 21, false),
+('TS-RNSL', 'Tas Ransel', 'Cuci Tas', 30000.00, 'pcs', NULL, NULL, NULL, 'bi-handbag', 22, false),
+('TS-GNNG', 'Tas Gunung', 'Cuci Tas', 50000.00, 'pcs', NULL, NULL, NULL, 'bi-handbag', 23, false),
+('TS-TRSD', 'Travel Bag Sedang', 'Cuci Tas', 40000.00, 'pcs', NULL, NULL, NULL, 'bi-handbag', 24, false),
+('TS-TRBS', 'Travel Bag Besar', 'Cuci Tas', 70000.00, 'pcs', NULL, NULL, NULL, 'bi-handbag', 25, false),
+('HL-ANAK', 'Helm Anak', 'Helm', 15000.00, 'pcs', NULL, NULL, NULL, 'bi-shield-check', 26, false),
+('HL-HALF', 'Helm Half Face', 'Helm', 25000.00, 'pcs', NULL, NULL, NULL, 'bi-shield-check', 27, false),
+('HL-FULL', 'Helm Full Face', 'Helm', 30000.00, 'pcs', NULL, NULL, NULL, 'bi-shield-check', 28, false),
+('HL-CROS', 'Helm Cross', 'Helm', 30000.00, 'pcs', NULL, NULL, NULL, 'bi-shield-check', 29, false),
+('HL-PREM', 'Helm Premium', 'Helm', 50000.00, 'pcs', NULL, NULL, NULL, 'bi-shield-check', 30, false),
+('SB-SPSG', 'Sprei Single', 'Selimut & Bedcover', 10000.00, 'pcs', NULL, NULL, NULL, 'bi-moon-stars', 31, false),
+('SB-SPDB', 'Sprei Double', 'Selimut & Bedcover', 13000.00, 'pcs', NULL, NULL, NULL, 'bi-moon-stars', 32, false),
+('SB-SPRB', 'Sprei Rumbai', 'Selimut & Bedcover', 15000.00, 'pcs', NULL, NULL, NULL, 'bi-moon-stars', 33, false),
+('SB-SLKC', 'Selimut Kecil', 'Selimut & Bedcover', 15000.00, 'pcs', NULL, NULL, NULL, 'bi-moon-stars', 34, false),
+('SB-SLBS', 'Selimut Besar', 'Selimut & Bedcover', 20000.00, 'pcs', NULL, NULL, NULL, 'bi-moon-stars', 35, false),
+('SB-BCKC', 'Bedcover Kecil', 'Selimut & Bedcover', 20000.00, 'pcs', NULL, NULL, NULL, 'bi-moon-stars', 36, false),
+('SB-BCBS', 'Bedcover Besar', 'Selimut & Bedcover', 25000.00, 'pcs', NULL, NULL, NULL, 'bi-moon-stars', 37, false),
+('SB-BCJB', 'Bedcover Jumbo', 'Selimut & Bedcover', 30000.00, 'pcs', NULL, NULL, NULL, 'bi-moon-stars', 38, false),
+('KP-KCIL', 'Karpet Kecil', 'Karpet', 50000.00, 'pcs', NULL, NULL, NULL, 'bi-grid-3x3-gap', 39, false),
+('KP-SDNG', 'Karpet Sedang', 'Karpet', 80000.00, 'pcs', NULL, NULL, NULL, 'bi-grid-3x3-gap', 40, false),
+('KP-BSAR', 'Karpet Besar', 'Karpet', 120000.00, 'pcs', NULL, NULL, NULL, 'bi-grid-3x3-gap', 41, false),
+('KP-JMBO', 'Karpet Jumbo', 'Karpet', 150000.00, 'pcs', NULL, NULL, NULL, 'bi-grid-3x3-gap', 42, false),
+('KP-SJMB', 'Karpet Super Jumbo', 'Karpet', 175000.00, 'pcs', NULL, NULL, NULL, 'bi-grid-3x3-gap', 43, false),
+('LN-STRL', 'Stroler', 'Lainnya', 100000.00, 'pcs', NULL, NULL, NULL, 'bi-box-seam', 44, false),
+('LN-CSET', 'Car Seat', 'Lainnya', 75000.00, 'pcs', NULL, NULL, NULL, 'bi-box-seam', 45, false),
+('LN-KSBY', 'Kasur Bayi', 'Lainnya', 50000.00, 'pcs', NULL, NULL, NULL, 'bi-box-seam', 46, false);
+
+INSERT INTO testimonials (nama, lokasi, rating, komentar, sumber, tanggal) VALUES
+('Budi Santoso', 'Komp. Le Patra', 5, 'Cucian selesai cepat dan harum. Tidak ada bau sama sekali setelah diambil. Recommended!', 'Google Maps', CURRENT_DATE),
+('Siti Aminah', 'Jl. Tegal Binangun', 5, 'Harga masuk akal, hasilnya rapi dan setrikaannya rapi. Sudah beberapa kali pakai.', 'Google Maps', CURRENT_DATE),
+('Agus Wijaya', 'Komp. Sejahtera', 5, 'Antar jemput membantu banget karena saya kerja. Notifikasi status juga cepat.', 'Google Maps', CURRENT_DATE),
+('Dewi Lestari', 'Jl. Plaju Darat', 5, 'Kain putih dan berwarna tidak luntur. Sudah percaya hampir setahun.', 'Google Maps', CURRENT_DATE);
+
+INSERT INTO inquiries (nama, no_hp, subjek, pesan, is_read) VALUES
+('Pak Hendra', '081234567890', 'Tanya harga express', 'Mau tanya harga cuci express untuk 5 kg, bisa diantar ke Kalidoni?', false);

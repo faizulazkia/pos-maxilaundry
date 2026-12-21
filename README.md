@@ -2,6 +2,12 @@
 
 Salinan mandiri bagian **POS (Point of Sale)** dari proyek Capstone Maxi Laundry. Aplikasi ini hanya memuat halaman kasir, riwayat transaksi, detail transaksi, struk, laporan penjualan, serta API POS. Halaman situs promosi dan panel admin tidak disertakan.
 
+## Deploy
+
+- Aplikasi produksi: https://pos-maxilaundry.vercel.app
+- Repositori: https://github.com/faizulazkia/pos-maxilaundry (private)
+- Basis data: Supabase, melalui environment variable `DATABASE_URL` di Vercel
+
 ## Teknologi
 
 - Next.js 15.5 (App Router) + React 19 + TypeScript 5.9

@@ -39,9 +39,9 @@ export default async function PosShell({ user, title, active = '', children }: P
           ))}
         </ul>
         <div className="sidebar-foot">
-          <Link className="btn btn-light btn-sm w-100" href="/api/auth/logout">
+          <a className="btn btn-light btn-sm w-100" href="/api/auth/logout">
             <i className="bi bi-box-arrow-left me-1" />Keluar
-          </Link>
+          </a>
         </div>
       </aside>
 

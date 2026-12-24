@@ -5,7 +5,11 @@ import { angka, rp, tgl } from '@/lib/format';
 
 function tglValid(v: unknown): string | null {
   const s = String(v ?? '').trim();
-  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const [y, m, d] = s.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return s;
 }
 
 function escCsv(v: unknown): string {
@@ -26,11 +30,12 @@ export async function GET(request: Request) {
   }
 
   const url = new URL(request.url);
-  const dari = tglValid(url.searchParams.get('dari'));
-  const sampai = tglValid(url.searchParams.get('sampai'));
+  let dari = tglValid(url.searchParams.get('dari'));
+  let sampai = tglValid(url.searchParams.get('sampai'));
   if (!dari || !sampai) {
     return NextResponse.json({ ok: false, pesan: 'Rentang tanggal wajib diisi.' }, { status: 400 });
   }
+  if (dari > sampai) [dari, sampai] = [sampai, dari];
 
   const rentang = `(created_at AT TIME ZONE 'Asia/Jakarta')::date BETWEEN $1::date AND $2::date`;
   const p = [dari, sampai];
@@ -134,7 +139,7 @@ export async function GET(request: Request) {
     lines.push(`${escCsv(t.nama_layanan)},${escCsv(t.qty)},${escCsv(rp(t.total))}`);
   }
 
-  const csv = lines.join('\r\n');
+  const csv = '\uFEFF' + lines.join('\r\n');
 
   return new NextResponse(csv, {
     status: 200,

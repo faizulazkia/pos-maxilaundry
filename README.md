@@ -5,7 +5,7 @@ Salinan mandiri bagian **POS (Point of Sale)** dari proyek Capstone Maxi Laundry
 ## Deploy
 
 - Aplikasi produksi: https://pos-maxilaundry.vercel.app
-- Repositori: https://github.com/faizulazkia/pos-maxilaundry (private)
+- Repositori: https://github.com/faizulazkia/pos-maxilaundry (publik)
 - Basis data: Supabase, melalui environment variable `DATABASE_URL` di Vercel
 
 ## Teknologi
@@ -29,11 +29,13 @@ Salinan mandiri bagian **POS (Point of Sale)** dari proyek Capstone Maxi Laundry
 
 4. Akun bawaan:
 
-   | Username | Password   | Peran  | Akses              |
-   |----------|------------|--------|--------------------|
-   | owner    | admin123   | owner  | POS (semua fitur)  |
-   | kasir    | admin123   | kasir  | POS (semua fitur)  |
-   | editor   | admin123   | editor | Tidak dapat login di POS |
+   | Username | Password | Peran  | Akses              |
+   |----------|----------|--------|--------------------|
+   | owner    | (lihat db/seed.sql) | owner  | POS (semua fitur)  |
+   | kasir    | (lihat db/seed.sql) | kasir  | POS (semua fitur)  |
+   | editor   | (lihat db/seed.sql) | editor | Tidak dapat login di POS |
+
+   > Akun di atas hanya untuk seed lokal. Ganti password bawaan sebelum aplikasi dipakai di produksi.
 
 ## Halaman
 
@@ -75,4 +77,4 @@ scripts/      setup-db.mjs
 
 - Skema basis data tetap menggunakan skema penuh (termasuk tabel `orders`, `gallery`, `testimonials`, `inquiries`) agar kompatibel dengan basis data bersama; POS hanya membaca/menulis tabel `services`, `settings`, `users`, `orders`, `order_status_history`, `transactions`, dan `transaction_items`.
 - Antrean pesanan daring di POS hanya menampilkan pesanan berstatus `dikonfirmasi` yang belum memiliki transaksi.
-- Fitur ekspor/cetak rekap penjualan (KF-06) sudah diimplementasikan (`LaporanActions.tsx` dan `app/api/pos/laporan/export/route.ts`), tetapi TC-20 pada `docs/data/test_results.json` (18 Desember 2026) masih berstatus "Tidak Lulus"; perlu diuji ulang sebelum dinyatakan selesai.
+- Fitur ekspor/cetak rekap penjualan (KF-06) sudah diimplementasikan (`LaporanActions.tsx` dan `app/api/pos/laporan/export/route.ts`) dan TC-20 telah diuji ulang pada 22 Desember 2026 dengan hasil **Lulus** (`docs/data/test_results.json`).

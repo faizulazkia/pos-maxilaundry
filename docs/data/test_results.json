@@ -1,10 +1,12 @@
 {
   "summary": {
     "total": 25,
-    "lulus": 24,
-    "tidak_lulus": 1,
+    "lulus": 25,
+    "tidak_lulus": 0,
     "tanggal_uji": "2026-12-18",
-    "waktu": "2026-12-18 02:54 WIB",
+    "tanggal_uji_terakhir": "2026-12-22",
+    "waktu": "2026-12-22 03:40 WIB",
+    "catatan_waktu": "Pengujian awal 18 Desember 2026; TC-20 diuji ulang dan lulus pada 22 Desember 2026.",
     "timing": {
       "post_transaksi_ms": 234,
       "ui_save_ms": 1100,
@@ -14,8 +16,8 @@
     "scope": {
       "keterangan": "Ringkasan untuk results yang berada di dalam scope POS (kasir + laporan). Ringkasan utama di atas tetap mencerminkan seluruh hasil pengujian yang dijalankan.",
       "total": 21,
-      "lulus": 20,
-      "tidak_lulus": 1,
+      "lulus": 21,
+      "tidak_lulus": 0,
       "di_luar_scope": 4
     }
   },
@@ -25,7 +27,7 @@
       "kf": "KF-11",
       "nama": "Login owner pada panel admin",
       "jenis": "Fungsional",
-      "langkah": "POST /api/auth/login {owner, admin123, area=admin}",
+      "langkah": "POST /api/auth/login {owner, <password>, area=admin}",
       "harapan": "200 dan redirect /admin",
       "hasil": "Lulus",
       "bukti": "HTTP 200 {\"ok\":true,\"redirect\":\"/admin\"}",
@@ -238,10 +240,10 @@
       "kf": "KF-06",
       "nama": "Ketersediaan cetak/ekspor rekap penjualan",
       "jenis": "Fungsional",
-      "langkah": "Periksa tombol ekspor/cetak rekap pada halaman laporan",
-      "harapan": "Tersedia tombol ekspor/cetak rekap",
-      "hasil": "Tidak Lulus",
-      "bukti": "tombol ekspor/cetak rekap ditemukan=False (cetak via browser belum dihitung)",
+      "langkah": "Periksa tombol cetak/ekspor rekap pada halaman laporan; unduh CSV dengan rentang tanggal valid, terbalik, dan tidak valid",
+      "harapan": "Tersedia tombol cetak/ekspor dan CSV rekap terunduh dengan ringkasan yang benar",
+      "hasil": "Lulus",
+      "bukti": "Uji ulang 22 Desember 2026: GET /pos/laporan (sesi kasir) HTTP 200 memuat tombol 'Cetak Rekap' dan 'Ekspor CSV'; GET /api/pos/laporan/export?dari=2026-12-01&sampai=2026-12-31 HTTP 200, Content-Type text/csv; charset=utf-8, Content-Disposition attachment; filename=\"rekap-penjualan-2026-12-01_sampai_2026-12-31.csv\", 671 byte, diawali BOM UTF-8 (ef bb bf), memuat ringkasan, rekap harian, per metode, per kategori, dan layanan terlaris. Rentang terbalik (dari=2026-12-31&sampai=2026-12-01) menghasilkan berkas yang sama (nama berkas dinormalkan); tanggal tidak valid (2026-02-30) HTTP 400. Tanpa sesi HTTP 401; akun editor ditolak 403.",
       "waktu_ms": null
     },
     {
@@ -300,5 +302,5 @@
       "waktu_ms": null
     }
   ],
-  "catatan_scope": "TC-01, TC-03, TC-07, dan TC-14 menguji panel admin (/admin, area=admin) yang dinyatakan di luar scope pada Section 5.3 laporan. TC-17 tetap dihitung karena merupakan turunan KF-01/M-01 (antrean pesanan dikonfirmasi diambil kasir); tahap konfirmasinya dilakukan di luar POS. TC-20 masih Tidak Lulus pada tanggal uji 18 Desember 2026 dan tidak dinyatakan selesai tanpa uji ulang."
+  "catatan_scope": "TC-01, TC-03, TC-07, dan TC-14 menguji panel admin (/admin, area=admin) yang dinyatakan di luar scope pada Section 5.3 laporan. TC-17 tetap dihitung karena merupakan turunan KF-01/M-01 (antrean pesanan dikonfirmasi diambil kasir); tahap konfirmasinya dilakukan di luar POS. TC-20 sempat Tidak Lulus pada pengujian 18 Desember 2026 karena tombol ekspor/cetak belum ditemukan; setelah perbaikan, TC-20 diuji ulang dan Lulus pada 22 Desember 2026 (tombol cetak/ekspor tersedia, CSV terunduh dengan BOM UTF-8, rentang tanggal terbalik dinormalkan, dan tanggal tidak valid ditolak 400)."
 }

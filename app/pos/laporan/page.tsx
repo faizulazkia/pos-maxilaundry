@@ -36,7 +36,11 @@ function geserHari(dasar: string, hari: number): string {
 
 function tglValid(v: unknown): string | null {
   const s = String(v ?? '').trim();
-  return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s : null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const [y, m, d] = s.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return null;
+  return s;
 }
 
 export default async function LaporanPage({ searchParams }: Props) {

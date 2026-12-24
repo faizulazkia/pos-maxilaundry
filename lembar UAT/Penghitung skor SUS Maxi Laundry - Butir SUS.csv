@@ -1,0 +1,22 @@
+﻿No,Pernyataan (sesuai Tabel 4.23 laporan),Jenis,Cara hitung,Kasir Lilis (SIMULASI) - Jawaban,Kasir Lilis - Kontribusi,Pemilik Pak Daley (SIMULASI) - Jawaban,Pemilik Pak Daley - Kontribusi
+1,Saya akan menggunakan sistem kasir ini lagi.,Positif,Jawaban - 1,5,4,5,4
+2,Saya merasa sistem kasir ini terlalu rumit.,Negatif,5 - Jawaban,3,2,3,2
+3,Saya merasa sistem kasir ini mudah digunakan.,Positif,Jawaban - 1,4,3,5,4
+4,Saya memerlukan bantuan untuk dapat menggunakan sistem ini.,Negatif,5 - Jawaban,3,2,3,2
+5,Fungsi-fungsi dalam sistem ini terintegrasi dengan baik.,Positif,Jawaban - 1,5,4,5,4
+6,Saya merasa sistem ini terlalu tidak konsisten.,Negatif,5 - Jawaban,3,2,3,2
+7,Saya yakin sebagian besar pengguna akan dapat mempelajari sistem ini dengan cepat.,Positif,Jawaban - 1,5,4,5,4
+8,Saya merasa sistem ini sangat memberatkan untuk digunakan.,Negatif,5 - Jawaban,3,2,3,2
+9,Saya merasa percaya diri saat menggunakan sistem ini.,Positif,Jawaban - 1,5,4,5,4
+10,Saya perlu mempelajari banyak hal sebelum dapat menggunakan sistem ini.,Negatif,5 - Jawaban,4,1,4,1
+
+Skala jawaban,"1 = Sangat tidak setuju, 2 = Tidak setuju, 3 = Netral, 4 = Setuju, 5 = Sangat setuju",,,,,,
+Rumus skor,"Jumlah kontribusi 10 butir dikali 2,5 (Brooke, 1996). Batas kategori: 80,3 ke atas sangat baik, 68 ke atas baik, 51 ke atas marginal, di bawah 51 buruk.",,,,,,
+
+RINGKASAN SKOR (DATA SIMULASI - WAJIB DIVERIFIKASI/DIGANTI SEBELUM DIGUNAKAN),,,,,,,
+Pengguna,Peran,Total kontribusi,Skor SUS (total x 2,5),Kategori,Keterangan,,
+Lilis (Kasir) - SIMULASI,Kasir,28,70.0,Baik,Wajib diganti dengan jawaban aktual,,
+Pak Daley (Pemilik) - SIMULASI,Pemilik,29,72.5,Baik,Wajib diganti dengan jawaban aktual,,
+Rata-rata,,,71.25,Baik,Dihitung dari data simulasi,,
+
+Catatan: Data jawaban dan skor di atas adalah DATA SIMULASI untuk contoh pengisian; bukan hasil pengukuran aktual mitra. Seluruh jawaban simulasi berada pada rentang 3–5 (nilai terkecil 3).,,,,,,,
